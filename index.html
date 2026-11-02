@@ -1,264 +1,561 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="assets/font-awesome/css/font-awesome.min.css">
-    <link href="https://fonts.googleapis.com/css?family=Lora:400i" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Poppins:400,600" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Crimson+Text" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
-    <script type="text/javascript" src="assets/js/script.js" ></script>
-    <script src="assets/js/language.js"></script>
-    <title>jinliangzm</title>
-    <style>
-      body {
-        background-color: lightblue;
-      }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光小站 · 金亮子木的个人主页</title>
+<meta name="description" content="拾光小站 —— 独立开发者金亮子木的个人站点：产品介绍、个人博客与生活随笔。">
+<style>
+  :root{
+    --blue-900:#1d5da8;
+    --blue-700:#2a72c8;
+    --blue-600:#2f7fd0;
+    --blue-500:#3d8fe0;
+    --blue-400:#5aa7ec;
+    --ink:#2b3f55;
+    --muted:#5b7391;
+    --card-bg:#eef5fd;
+    --card-line:#c9e0f6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    background:linear-gradient(180deg,#3387dc 0%,#2a72c8 45%,#2467b8 100%);
+    min-height:100vh;
+    padding:34px 16px 64px;
+    color:var(--ink);
+  }
+  .sheet{
+    max-width:1080px;margin:0 auto;background:#fff;
+    border-radius:10px;overflow:hidden;
+    box-shadow:0 24px 60px rgba(16,58,105,.35);
+  }
+
+  /* ===== 顶部导航 ===== */
+  .nav{
+    display:flex;align-items:center;gap:26px;
+    background:linear-gradient(180deg,var(--blue-500),var(--blue-700));
+    padding:0 26px;height:58px;
+  }
+  .logo{color:#fff;font-size:20px;font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:9px;white-space:nowrap}
+  .logo i{
+    font-style:normal;display:inline-flex;align-items:center;justify-content:center;
+    width:28px;height:28px;border-radius:50%;background:#fff;color:var(--blue-700);
+    font-size:15px;font-weight:800;
+  }
+  .nav-links{display:flex;gap:4px;flex:1}
+  .nav-links a{
+    color:#e8f3ff;text-decoration:none;font-size:14px;
+    padding:8px 15px;border-radius:999px;transition:.25s;white-space:nowrap;
+  }
+  .nav-links a:hover,.nav-links a.on{background:rgba(255,255,255,.2);color:#fff}
+  .search{
+    display:flex;align-items:center;gap:6px;background:#fff;
+    border-radius:999px;padding:4px 5px 4px 14px;width:200px;flex:none;
+  }
+  .search input{border:0;outline:0;font-size:13px;width:100%;color:var(--ink);background:transparent}
+  .search button{
+    border:0;background:var(--blue-600);color:#fff;width:27px;height:27px;
+    border-radius:50%;cursor:pointer;font-size:12px;flex:none;transition:.25s;
+  }
+  .search button:hover{background:var(--blue-900)}
+
+  /* ===== Hero 轮播 ===== */
+  .hero{position:relative;margin:18px 18px 0;border-radius:8px;overflow:hidden;height:380px;background:#dceafa}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+  .slide.on{opacity:1}
+  .slide img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-cap{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;
+    padding:52px 34px 40px;color:#fff;
+    background:linear-gradient(180deg,rgba(20,52,92,0) 0%,rgba(20,52,92,.72) 100%);
+  }
+  .hero-cap h1{font-size:30px;letter-spacing:2px;text-shadow:0 2px 10px rgba(10,35,66,.5)}
+  .hero-cap p{margin-top:8px;font-size:14px;opacity:.92;letter-spacing:1px}
+  .dots{position:absolute;bottom:14px;right:22px;display:flex;gap:8px;z-index:3}
+  .dot{width:9px;height:9px;border-radius:999px;background:rgba(255,255,255,.55);border:0;cursor:pointer;transition:.3s;padding:0}
+  .dot.on{background:#fff;width:24px}
+
+  /* ===== 关于我 ===== */
+  .about{
+    display:flex;align-items:center;gap:24px;
+    margin:18px;padding:22px 28px;
+    background:linear-gradient(90deg,#eaf4fe,#f8fcff);
+    border:1px solid var(--card-line);border-radius:8px;
+  }
+  .avatar{
+    width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;
+    border:3px solid #fff;box-shadow:0 6px 18px rgba(42,114,200,.28);
+  }
+  .about-info h2{font-size:20px;color:var(--blue-700);letter-spacing:1px}
+  .about-info h2 small{font-size:13px;color:var(--muted);font-weight:400;margin-left:10px;letter-spacing:0}
+  .about-info p{font-size:14px;color:var(--muted);margin-top:7px;line-height:1.9}
+  .tags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .tag{
+    font-size:12px;color:var(--blue-700);background:#fff;
+    border:1px solid var(--blue-400);padding:4px 13px;border-radius:999px;
+    text-decoration:none;transition:.25s;
+  }
+  .tag:hover{background:var(--blue-600);color:#fff;border-color:var(--blue-600)}
+
+  /* ===== 居中标题徽章 ===== */
+  .badge{
+    width:max-content;margin:30px auto 22px;
+    color:var(--blue-700);font-weight:700;font-size:16px;letter-spacing:3px;
+    border:2px solid var(--blue-600);padding:8px 34px;border-radius:999px;background:#fff;
+  }
+
+  /* ===== 侧栏 + 卡片网格 ===== */
+  .section{display:grid;grid-template-columns:150px 1fr;gap:20px;margin:0 18px}
+  .sidebar{display:flex;flex-direction:column;gap:11px;align-self:start;position:sticky;top:16px}
+  .pill{
+    background:linear-gradient(180deg,var(--blue-500),var(--blue-700));
+    color:#fff;font-size:14px;font-weight:600;text-align:center;
+    padding:11px 8px;border-radius:8px;cursor:pointer;
+    border:1px solid #7db8ef;box-shadow:0 3px 8px rgba(42,114,200,.28);
+    transition:.25s;font-family:inherit;letter-spacing:2px;
+  }
+  .pill:hover{transform:translateY(-2px)}
+  .pill.on{
+    background:linear-gradient(180deg,var(--blue-700),var(--blue-900));
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.2);
+  }
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{
+    background:var(--card-bg);border:1px solid var(--card-line);border-radius:8px;
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .3s,box-shadow .3s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(42,114,200,.18)}
+  .card-hd{
+    background:linear-gradient(180deg,#54a2ea,var(--blue-600));
+    color:#fff;text-align:center;font-size:15px;font-weight:700;
+    padding:10px 12px;letter-spacing:3px;
+  }
+  .card-bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .meta{font-size:12px;color:#8aa5c4;display:flex;gap:10px;align-items:center}
+  .meta b{color:var(--blue-700);font-weight:600}
+  .card-bd p{font-size:13px;line-height:1.95;color:#41597a}
+  .card figure{margin-top:auto;border:1px solid var(--card-line);border-radius:6px;overflow:hidden;background:#fff}
+  .card img{width:100%;height:172px;object-fit:cover;display:block;transition:transform .5s}
+  .card:hover img{transform:scale(1.045)}
+  .card.hidden{display:none}
+
+  /* ===== 详情弹层 ===== */
+  .card{cursor:pointer}
+  .modal{
+    position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+    padding:24px;background:rgba(18,50,88,.55);backdrop-filter:blur(4px);
+    opacity:0;pointer-events:none;transition:opacity .3s;
+  }
+  .modal.open{opacity:1;pointer-events:auto}
+  .dialog{
+    width:min(720px,100%);max-height:86vh;overflow:auto;background:#fff;
+    border-radius:10px;box-shadow:0 30px 70px rgba(10,35,66,.45);
+    transform:translateY(24px) scale(.97);transition:transform .3s;
+  }
+  .modal.open .dialog{transform:none}
+  .dialog-hd{
+    position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;
+    background:linear-gradient(180deg,#54a2ea,var(--blue-600));padding:14px 18px;
+  }
+  .dialog-hd h3{flex:1;color:#fff;font-size:17px;font-weight:700;letter-spacing:1px;line-height:1.5}
+  .dialog-x{
+    border:0;width:30px;height:30px;border-radius:50%;flex:none;
+    background:rgba(255,255,255,.22);color:#fff;font-size:15px;cursor:pointer;transition:.25s;
+  }
+  .dialog-x:hover{background:rgba(255,255,255,.42);transform:rotate(90deg)}
+  .dialog-bd{padding:18px 22px 22px;display:flex;flex-direction:column;gap:12px}
+  .dialog-bd p.d-text{font-size:14px;line-height:2.05;color:#41597a}
+  .dialog-bd figure{margin:0;border:1px solid var(--card-line);border-radius:8px;overflow:hidden;background:var(--card-bg)}
+  .dialog-bd img{width:100%;height:300px;object-fit:cover;display:block}
+  .dialog-ft{
+    background:linear-gradient(180deg,var(--blue-700),var(--blue-900));
+    color:#dcecff;text-align:center;font-size:12px;letter-spacing:2px;padding:12px;
+  }
+  @media (max-width:860px){
+    .modal{padding:12px}
+    .dialog-bd{padding:14px 16px 18px}
+    .dialog-bd img{height:200px}
+  }
+
+  /* ===== 页脚 ===== */
+  footer{
+    margin-top:36px;padding:18px;text-align:center;
+    background:linear-gradient(180deg,var(--blue-700),var(--blue-900));
+    color:#dcecff;font-size:13px;letter-spacing:1px;line-height:1.9;
+  }
+
+  /* ===== 动效 ===== */
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  [data-reveal].vis{opacity:1;transform:none}
+  .totop{
+    position:fixed;right:26px;bottom:30px;width:44px;height:44px;border-radius:50%;
+    border:0;background:var(--blue-600);color:#fff;font-size:17px;cursor:pointer;
+    box-shadow:0 10px 24px rgba(42,114,200,.4);opacity:0;pointer-events:none;
+    transition:.3s;z-index:9;
+  }
+  .totop.show{opacity:1;pointer-events:auto}
+  .totop:hover{background:var(--blue-900)}
+
+  @media (max-width:860px){
+    body{padding:14px 8px 40px}
+    .nav{gap:12px;padding:0 14px}
+    .nav-links{display:none}
+    .search{width:auto;flex:1}
+    .hero{height:230px;margin:12px 12px 0}
+    .hero-cap h1{font-size:22px}
+    .about{flex-direction:column;text-align:center;margin:12px}
+    .tags{justify-content:center}
+    .section{grid-template-columns:1fr;gap:14px;margin:0 12px}
+    .sidebar{flex-direction:row;flex-wrap:wrap;position:static}
+    .pill{flex:1;min-width:86px}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
 </head>
 <body>
-<!-- div used to make the body blur -->
-    <div class="overlay" id="overlay" onclick="closeNav()"></div>
+<div class="sheet">
 
-    <section class="head index-part-1">
-        <div class="head-bar">
-            <div class="container">
-              <div class="row">
-                <div class="col-lg-6 col-xs-6 col-sm-6 col-md-6">
-                    <a href="index.html"><img class="img-responsive" src="assets/img/log1.png"></a>
-                </div>
-                <div class="col-lg-6 col-xs-6 col-sm-6 col-md-6 text-right">
-                    <div id="mySidenav" class="sidenav text-center">
-                        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a><br>
-                        <a href="design/toolbox.html" data-i18n="home">Home</a><hr>
-                        <a href="design/toolbox.html" data-i18n="generic">Our game</a><hr>
-                        <a href="element.html" data-i18n="element">Privacy Policy</a><hr>
-                        <a href="javascript:void(0)" id="langToggle" onclick="toggleLanguage()" data-i18n="switchLang">Switch to Chinese</a>              
-                    </div>
-                    <div class="main" id="main">
-                      <a href="#" onclick="openNav()" data-i18n="menu">MENU &#9776;</a>
-                    </div>
-                </div>
-              </div>
-              <hr>
-          </div>
-          </div>
-          <div class="wow">
-          <div class="container">
-            <div class="row">
-               <div class="wow-logo">
-                  <img class="img-responsive img-logo" src="assets/img/log.png">
-               </div> 
-               <div class="font-1 helmet text-center">
-                 <p>An <strong>immersive</strong> vertual 虚拟工程.</p>
-               </div>
-              
-            </div>
-          </div>
-        </div>
-    </section>
- 
-    <section class="index-part-2">
-         <div class="container">
+  <!-- 顶部导航 -->
+  <header class="nav">
+    <a class="logo" href="#top" style="text-decoration:none"><i>拾</i>拾光小站</a>
+    <nav class="nav-links">
+      <a href="#top" class="on">网站首页</a>
+      <a href="#products">产品介绍</a>
+      <a href="#blog">个人博客</a>
+      <a href="#blog">生活随笔</a>
+      <a href="#about">关于我</a>
+    </nav>
+    <form class="search" id="searchForm">
+      <input type="text" placeholder="搜索产品 / 文章…" aria-label="站内搜索">
+      <button type="submit" aria-label="搜索">🔍</button>
+    </form>
+  </header>
 
-            <div class="row">
-               <div class="text-center">
-                 <h2>Features</h2>
-               </div>
-               <hr class="hr-mid">
-               <div class="sub-text text-center">
-                     <p class="font-1">
-                        Sed varius suspendisse dictum leo ipsum amet pellentesque
-                        fusce ac hendrerit consectetur tempor lorem ipsum
-                     </p>
-               </div>
-           </div>
+  <!-- Hero 轮播 -->
+  <section class="hero" id="top">
+    <div class="slide on">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=sunlit%20cozy%20home%20office%20desk%20by%20the%20window%2C%20laptop%2C%20coffee%20and%20green%20plants%2C%20warm%20morning%20light%2C%20minimal%20workspace%20photography&image_size=landscape_16_9" alt="清晨的书桌工作区">
+    </div>
+    <div class="slide">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=modern%20creative%20studio%20desk%20at%20dusk%2C%20dual%20monitors%20with%20soft%20blue%20glow%2C%20headphones%20and%20sketchbook%2C%20cinematic%20photography&image_size=landscape_16_9" alt="黄昏的创意工作室">
+    </div>
+    <div class="slide">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=autumn%20park%20path%20with%20golden%20ginkgo%20leaves%2C%20young%20man%20walking%20with%20camera%2C%20soft%20sunlight%2C%20lifestyle%20photography&image_size=landscape_16_9" alt="秋日公园小路">
+    </div>
+    <div class="hero-cap">
+      <h1>你好，我是金亮子木</h1>
+      <p>独立开发者 / 写作者 —— 白天写代码，晚上写字，把喜欢的事做成小产品。</p>
+    </div>
+    <div class="dots">
+      <button class="dot on" aria-label="第 1 张"></button>
+      <button class="dot" aria-label="第 2 张"></button>
+      <button class="dot" aria-label="第 3 张"></button>
+    </div>
+  </section>
 
-            <div class="row">
-
-                <div class="col-xs-12 col-lg-6 col-sm-6 col-md-6 col-block">
-                      <div class="block text-center block-first">
-                                 <div class="icon">
-                                    <i class="fa fa-diamond fa-2x"></i>
-                                 </div>  
-                                   <h4>Supreme comfort</h4>
-                                   <p class="font-2">Lorem ipsum dolor sit amet, consectetur
-                                   adipisicing elit, sed do eiusmod tempor
-                                   incididunt ut labore et.</p>
-                        </div>   
-                </div>
-                <div class="col-xs-12 col-lg-6 col-sm-6 col-md-6 col-block">
-                      <div class="block text-center block-second">
-                             <div class="icon">
-                                  <i class="fa fa-camera fa-2x"></i>
-                             </div>  
-                              <h4>Immersive experince</h4>
-                              <p class="font-2">Lorem ipsum dolor sit amet, consectetur
-                                  adipisicing elit, sed do eiusmod tempor
-                                  incididunt ut labore et.</p>                                       
-                      </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-xs-12 col-lg-6 col-sm-6 col-md-6 col-block">
-                    <div class="block text-center block-third">
-                                 <div class="icon">
-                                     <i class="fa fa-eye fa-2x"></i>
-                                 </div>  
-                                   <h4>complete focus</h4>
-                                   <p class="font-2">Lorem ipsum dolor sit amet, consectetur
-                                   adipisicing elit, sed do eiusmod tempor
-                                   incididunt ut labore et.</p>
-                    </div>   
-                </div>
-                <div class="col-xs-12 col-lg-6 col-sm-6 col-md-6 col-block">
-                    <div class="block text-center block-last">
-                            <div class="icon">
-                                 <i class="fa fa-sliders fa-2x"></i>
-                            </div>  
-                            <h4>Convenient control</h4>
-                            <p class="font-2">Lorem ipsum dolor sit amet, consectetur
-                                  adipisicing elit, sed do eiusmod tempor
-                                  incididunt ut labore et.</p>                                        
-                      </div>
-                    </div>
-                </div>
-            </div>
-    </section>
-
-    <section class="index-part-3">
-        <div class="container">
-                <div class="row why-div">
-                  <div class="text-center">
-                         <h2>Why wow</h2>
-                  </div>
-                       <hr class="hr-mid">
-                       <div class="sub-text text-center">
-                             <p class="font-1">
-                                Sed varius suspendisse dictum leo ipsum amet pellentesque
-                                fusce ac hendrerit consectetur tempor lorem ipsum
-                             </p>
-                       </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-lg-9 col-sm-12 col-md-9 col-xs-12">
-                     <div class="holder-para">
-                      <h3>Comfortable stap holder</h3>
-                      <hr class="hr-short">
-                      <p class="font-2">
-                            The path of the righteous man is beset on all sides by the iniquities of the selfish and the tyranny of evil men. Blessed 
-                            is he who, in the name of charity and good will, shepherds the weak through the valley of darkness, for he is truly his brother’s keeper and the finder of lost children. And I will strike down upon thee with great vengeance and furious anger those who would attempt to poison and destroy My brothers. And you will know My name is the Lord when I 
-                      </p>
-                     </div>
-                    </div>
-                    <div class="col-lg-3 col-xs-12 col-sm-12 col-md-3">
-                            <div class="holder-img">
-                              <img class="round-img img-responsive center-block" src="assets/img/2.jpg">
-                            </div>
-                    </div>
-                </div>
-
-                <hr class="line-full">
-                
-                <div class="row"> 
-                    <div class="col-lg-9 col-xs-12 col-sm-12 col-md-9 col-md-push-3">
-                     <div class="holder-para">
-                      <h3>Tracking with controler</h3>
-                      <hr class="hr-short">
-                      <p class="font-2">
-                        The path of the righteous man is beset on all sides by the iniquities of the selfish and the tyranny of evil men. Blessed 
-                        is he who, in the name of charity and good will, shepherds the weak through the valley of darkness, for he is truly his brother’s keeper and the finder of lost children. And I will strike down upon thee with great vengeance and furious anger those who would attempt to poison and destroy My brothers. And you will know My name is the Lord when I 
-                      </p>
-                     </div>
-                    </div>
-                    <div class="col-lg-3 col-xs-12 col-sm-12 col-md-3 col-md-pull-9">
-                            <div class="holder-img">
-                              <img class="round-img img-responsive center-block" src="assets/img/3.jpg">
-                            </div>
-                    </div> 
-                </div>
-
-                <hr class="line-full">
-                
-                <div class="row">
-                    <div class="col-lg-9 col-xs-12 col-sm-12 col-md-9">
-                     <div class="holder-para">
-                      <h3>Foam cushing</h3>
-                      <hr class="hr-short">
-                      <p class="font-2">
-                            The path of the righteous man is beset on all sides by the iniquities of the selfish and the tyranny of evil men. Blessed 
-                            is he who, in the name of charity and good will, shepherds the weak through the valley of darkness, for he is truly his brother’s keeper and the finder of lost children. And I will strike down upon thee with great vengeance and furious anger those who would attempt to poison and destroy My brothers. And you will know My name is the Lord when I  
-                      </p>
-                     </div>
-                    </div>
-                    <div class="col-lg-3 col-xs-12 col-sm-12 col-md-3">
-                            <div class="holder-img">
-                              <img class="round-img img-responsive center-block" src="assets/img/2.jpg">
-                            </div>
-                    </div>
-                </div>
-        </div>
-    </section>
-                
-    <section class="index-part-4">
-         <div class="container">
-                
-                <div class="row">
-                       <div class="text-center">
-                         <h2>Step in wow</h2>
-                       </div>
-                       <hr class="hr-mid">
-                       <div class="sub-text text-center">
-                             <p class="font-1">
-                                Sed varius suspendisse dictum leo ipsum amet pellentesque
-                                fusce ac hendrerit consectetur tempor lorem ipsum
-                             </p>
-                       </div>
-                </div>
-
-                <div class="row text-center">
-                     <a class="btn btn-default wow-button" href="#" data-i18n="buyNow">BUY WOW NOW</a>
-                </div>
-          </div>
-    </section>
-
-    <section class="social">
-      <ul>
-        <li><a href="#" class="fa fa-pinterest fa-2x" aria-hidden="true"></a></li>
-        <li><a href="#" class="fa fa-twitter fa-2x" aria-hidden="true"></a></li>
-        <li><a href="#" class="fa fa-linkedin fa-2x" aria-hidden="true"></a></li>
-        <li><a href="#" class="fa fa-stumbleupon fa-2x" aria-hidden="true"></a></li>  
-      </ul>
-    </section>
-
-    <section class="footer">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5">
-            <div class="footer-p1">
-                    <p class="font-2" data-i18n="copyright">Copy right 2016 by wow technology</p>
-            </div>
-          </div>
-          <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
-            <img class="img-responsive foot-img" src="assets/img/footer-logo.png">
-          </div>
-          <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5">
-            <div class="footer-p2" >
-                     <p class="font-2"><span data-i18n="madeWith">Made with</span> <i class="fa fa-heart" aria-hidden="true" ></i> <span data-i18n="by">by</span> <a href="https://themewagon.com/themes/" target="_blank">themewagon</a></p>
-            </div>
-          </div>
-        </div>
+  <!-- 关于我 -->
+  <section class="about" id="about" data-reveal>
+    <img class="avatar" src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=flat%20vector%20illustration%20portrait%20of%20a%20friendly%20young%20asian%20man%20with%20glasses%2C%20smiling%2C%20solid%20soft%20blue%20background%2C%20minimal%20avatar%20style&image_size=square_hd" alt="金亮子木的头像">
+    <div class="about-info">
+      <h2>金亮子木 <small>@独立开发者 · 现居东莞松山湖</small></h2>
+      <p>相信小工具也能温柔地改变生活。这几年专注做「小而美」的效率与创意产品，累计服务 10 万+ 用户；同时把开发与生活的思考写成博客，记录每一个从 0 到 1 的过程。</p>
+      <div class="tags">
+        <a class="tag" href="#products">6 款小产品</a>
+        <a class="tag" href="#blog">40+ 篇博客</a>
+        <a class="tag" href="#blog">产品思考</a>
+        <a class="tag" href="#blog">读书笔记</a>
+        <a class="tag" href="mailto:108689127@qq.com">联系我：108689127@qq.com</a>
       </div>
-    </section>
- 
+    </div>
+  </section>
+
+  <!-- 产品介绍 -->
+  <div class="badge" id="products">产品介绍</div>
+  <section class="section">
+    <aside class="sidebar">
+      <button class="pill on" data-cat="all">全部产品</button>
+      <button class="pill" data-cat="tool">效率工具</button>
+      <button class="pill" data-cat="creative">创意灵感</button>
+      <button class="pill" data-cat="life">生活记录</button>
+    </aside>
+    <div class="grid">
+
+      <article class="card" data-id="p1" data-cat="tool" data-reveal>
+        <h3 class="card-hd">拾光笔记</h3>
+        <div class="card-bd">
+          <p class="meta"><b>效率工具</b>· iOS / Android / Windows</p>
+          <p>一款为写作而生的 Markdown 笔记：双栏实时预览、本地优先存储，支持标签与全文检索。已累计 3 万+ 用户，让每一次记录都轻快顺手。</p>
+          <figure><img src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=minimal%20markdown%20notes%20app%20on%20a%20smartphone%20lying%20on%20a%20wooden%20desk%2C%20clean%20typography%20interface%2C%20soft%20daylight%2C%20product%20photography&image_size=landscape_4_3" alt="拾光笔记 App 界面"></figure>
+        </div>
+      </article>
+
+      <article class="card" data-id="p2" data-cat="tool" data-reveal>
+        <h3 class="card-hd">潮汐专注</h3>
+        <div class="card-bd">
+          <p class="meta"><b>效率工具</b>· iOS / macOS / 小程序</p>
+          <p>番茄钟与白噪音的结合：25 分钟专注、5 分钟休息，搭配雨声、海浪等 12 种自然音景，帮你在嘈杂世界里建起一张安静的书桌。</p>
+          <figure><img src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=smartphone%20showing%20a%20pomodoro%20focus%20timer%20app%20with%20ocean%20wave%2C%20calm%20blue%20gradient%2C%20minimal%20product%20mockup%20on%20desk&image_size=landscape_4_3" alt="潮汐专注 App 界面"></figure>
+        </div>
+      </article>
+
+      <article class="card" data-id="p3" data-cat="tool" data-reveal>
+        <h3 class="card-hd">纸鸢阅读</h3>
+        <div class="card-bd">
+          <p class="meta"><b>效率工具</b>· Web / RSS 订阅</p>
+          <p>克制的 RSS 阅读器：没有信息流、没有推荐算法，只按时间线呈现你订阅的内容，把注意力还给你自己。</p>
+          <figure><img src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=tablet%20with%20an%20rss%20reader%20app%20and%20a%20coffee%20cup%20on%20a%20desk%2C%20morning%20reading%20scene%2C%20warm%20light%20photography&image_size=landscape_4_3" alt="纸鸢阅读 App 界面"></figure>
+        </div>
+      </article>
+
+      <article class="card" data-id="p4" data-cat="life" data-reveal>
+        <h3 class="card-hd">星图习惯</h3>
+        <div class="card-bd">
+          <p class="meta"><b>生活记录</b>· iOS / Android</p>
+          <p>把习惯画进星空：每完成一次打卡，就点亮一颗星。30 天坚持下来，你会拥有一片属于自己的星座，让坚持看得见。</p>
+          <figure><img src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=smartphone%20with%20a%20habit%20tracker%20app%20in%20starry%20night%20theme%2C%20dark%20blue%20interface%2C%20product%20mockup%20photography&image_size=landscape_4_3" alt="星图习惯 App 界面"></figure>
+        </div>
+      </article>
+
+      <article class="card" data-id="p5" data-cat="creative" data-reveal>
+        <h3 class="card-hd">调色盘</h3>
+        <div class="card-bd">
+          <p class="meta"><b>创意灵感</b>· Web / Figma 插件</p>
+          <p>面向设计师的配色灵感库：收录 800+ 组精选配色，支持从照片一键取色、生成色卡，并直接导出到 Figma 使用。</p>
+          <figure><img src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=color%20palette%20swatch%20cards%20spread%20on%20a%20designer%20desk%2C%20pantone%20style%20chips%2C%20creative%20workspace%20top%20view&image_size=landscape_4_3" alt="调色盘配色卡片"></figure>
+        </div>
+      </article>
+
+      <article class="card" data-id="p6" data-cat="creative" data-reveal>
+        <h3 class="card-hd">诗屿字体</h3>
+        <div class="card-bd">
+          <p class="meta"><b>创意灵感</b>· 开源免费 / OTF</p>
+          <p>一套手写气质的开源中文字体：笔画从容、留白宽松，适合笔记、海报与长文阅读，个人使用完全免费。</p>
+          <figure><img src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=letterpress%20typography%20specimen%20prints%20pinned%20on%20a%20studio%20wall%2C%20minimal%20design%20poster%20display%2C%20soft%20light&image_size=landscape_4_3" alt="诗屿字体字形展示"></figure>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 个人博客 -->
+  <div class="badge" id="blog">个人博客</div>
+  <section class="section">
+    <aside class="sidebar">
+      <button class="pill on" data-cat="all">全部文章</button>
+      <button class="pill" data-cat="product">产品思考</button>
+      <button class="pill" data-cat="reading">读书笔记</button>
+      <button class="pill" data-cat="essay">日常随笔</button>
+    </aside>
+    <div class="grid">
+
+      <article class="card" data-id="b1" data-cat="product" data-reveal>
+        <h3 class="card-hd">从 0 到 1：六个周末做出第一款产品</h3>
+        <div class="card-bd">
+          <p class="meta"><b>产品思考</b>· 2026-10-12 · 阅读 8 分钟</p>
+          <p>回顾「拾光笔记」从想法到上线的全过程：怎么验证需求、怎么狠心砍功能、又怎么面对第一个差评。希望给同样想动手的你一点勇气。</p>
+          <figure><img src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=developer%20coding%20at%20night%20with%20a%20warm%20desk%20lamp%2C%20code%20on%20laptop%20screen%2C%20cozy%20room%2C%20moody%20photography&image_size=landscape_4_3" alt="深夜写代码的书桌"></figure>
+        </div>
+      </article>
+
+      <article class="card" data-id="b2" data-cat="product" data-reveal>
+        <h3 class="card-hd">独立开发的前 100 个用户从哪里来</h3>
+        <div class="card-bd">
+          <p class="meta"><b>产品思考</b>· 2026-09-28 · 阅读 6 分钟</p>
+          <p>不投广告、不刷榜，我用内容、社区和口碑慢慢攒下第一批种子用户。这篇聊聊具体做法，以及哪些弯路你不必再走。</p>
+          <figure><img src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=whiteboard%20covered%20with%20sticky%20notes%20and%20growth%20sketches%2C%20startup%20planning%20session%2C%20bright%20office&image_size=landscape_4_3" alt="贴满便签的白板"></figure>
+        </div>
+      </article>
+
+      <article class="card" data-id="b3" data-cat="reading" data-reveal>
+        <h3 class="card-hd">十月书单：三本让我慢下来的书</h3>
+        <div class="card-bd">
+          <p class="meta"><b>读书笔记</b>· 2026-10-05 · 阅读 5 分钟</p>
+          <p>《禅与摩托车维修艺术》《大师与玛格丽特》《打造顺畅工作流》，三本气质迥异的书，却都在提醒我：慢，也是一种生产力。</p>
+          <figure><img src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=stack%20of%20books%20with%20a%20cup%20of%20tea%20on%20a%20windowsill%2C%20cozy%20reading%20corner%2C%20soft%20morning%20light&image_size=landscape_4_3" alt="窗台上的书与茶"></figure>
+        </div>
+      </article>
+
+      <article class="card" data-id="b4" data-cat="essay" data-reveal>
+        <h3 class="card-hd">在山里住了一周，我重新理解了效率</h3>
+        <div class="card-bd">
+          <p class="meta"><b>日常随笔</b>· 2026-09-16 · 阅读 7 分钟</p>
+          <p>没有通知、没有会议，效率反而回来了。关于注意力、节奏与「少做事」的一次小实验，以及回来之后我改掉的三个习惯。</p>
+          <figure><img src="https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=misty%20mountain%20trail%20in%20early%20morning%2C%20a%20hiker%20with%20a%20backpack%2C%20peaceful%20nature%20photography&image_size=landscape_4_3" alt="清晨的山间小路"></figure>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    Copyright © 2026 拾光小站 · 金亮子木 All rights reserved.<br>
+    用心记录，慢慢变好。
+  </footer>
+</div>
+
+  <!-- 详情弹层 -->
+  <div class="modal" id="detailModal" aria-hidden="true">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+      <div class="dialog-hd">
+        <h3 id="dTitle">标题</h3>
+        <button class="dialog-x" id="dClose" aria-label="关闭">✕</button>
+      </div>
+      <div class="dialog-bd">
+        <p class="meta" id="dMeta"></p>
+        <div id="dParas"></div>
+        <figure><img id="dImg" src="" alt=""></figure>
+      </div>
+      <div class="dialog-ft">拾光小站 · 金亮子木 —— 把喜欢的事，做成小产品。</div>
+    </div>
+  </div>
+
+<button class="totop" aria-label="回到顶部">↑</button>
+
+<script>
+  // ===== Hero 轮播 =====
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = [...document.querySelectorAll('.dot')];
+  let cur = 0, timer;
+  function go(i){
+    slides[cur].classList.remove('on'); dots[cur].classList.remove('on');
+    cur = (i + slides.length) % slides.length;
+    slides[cur].classList.add('on'); dots[cur].classList.add('on');
+  }
+  function play(){ timer = setInterval(() => go(cur + 1), 5000); }
+  dots.forEach((d, i) => d.addEventListener('click', () => {
+    clearInterval(timer); go(i); play();
+  }));
+  play();
+
+  // ===== 侧栏分类筛选 =====
+  document.querySelectorAll('.sidebar').forEach(bar => {
+    bar.addEventListener('click', e => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      bar.querySelectorAll('.pill').forEach(p => p.classList.remove('on'));
+      btn.classList.add('on');
+      const cat = btn.dataset.cat;
+      bar.closest('.section').querySelectorAll('.card').forEach(c => {
+        const show = cat === 'all' || c.dataset.cat === cat;
+        c.classList.toggle('hidden', !show);
+        if (show){
+          c.classList.remove('vis');
+          requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('vis')));
+        }
+      });
+    });
+  });
+
+  // ===== 滚动显现 =====
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting){ en.target.classList.add('vis'); io.unobserve(en.target); }
+    });
+  }, { threshold: .12 });
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+  // ===== 导航高亮 =====
+  const navLinks = [...document.querySelectorAll('.nav-links a')];
+  navLinks.forEach(a => a.addEventListener('click', () => {
+    navLinks.forEach(x => x.classList.remove('on'));
+    a.classList.add('on');
+  }));
+
+  // ===== 搜索（演示：拦截提交） =====
+  document.getElementById('searchForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const kw = e.target.querySelector('input').value.trim();
+    if (kw) alert('演示站点：你搜索了「' + kw + '」，接入后端后可返回结果。');
+  });
+
+  // ===== 卡片详情弹层 =====
+  const detailParas = {
+    p1: [
+      '「拾光笔记」诞生于 2024 年的一个周末，最初只是想解决"打开就要等三秒"的笔记痛点。它采用本地优先架构，所有数据默认存在你的设备上，支持 iCloud / WebDAV 同步。',
+      '功能亮点：Markdown 双栏实时预览、标签 + 全文检索、夜间模式、代码高亮、一键导出 PDF 与图片。3.0 版本新增「时间轴回顾」，自动按天整理你的记录。',
+      '目前累计 3 万+ 用户，App Store 评分 4.8。下一站：团队协作空间已在内测中，欢迎在关于页留下邮箱参与体验。'
+    ],
+    p2: [
+      '专注不该是苦役。「潮汐」把番茄工作法与自然白噪音结合：25 分钟专注、5 分钟休息，像潮水一样有节奏地工作与休息。',
+      '内置雨声、海浪、篝火、山林等 12 种自然音景，支持与系统日历联动，会议期间自动静音不打扰。',
+      'macOS 版还提供菜单栏倒计时与专注统计周报，帮你看清自己的注意力都花在了哪里。'
+    ],
+    p3: [
+      '纸鸢，取自"把注意力像风筝一样收回到自己手里"。它是一个极度克制的 RSS 阅读器：没有信息流、没有推荐算法，只有一条干净的时间线。',
+      '支持 RSS / Atom 全格式订阅、OPML 一键导入导出、稍后读与高亮批注，阅读进度多端同步。',
+      '我们的承诺：不出广告、不卖数据、不做推荐。订阅数据完全由你掌控，随时可以整体迁出。'
+    ],
+    p4: [
+      '每完成一次打卡，夜空中就点亮一颗星；连续坚持，星星会连成属于你的星座。把抽象的"自律"变成看得见的浪漫。',
+      '支持自定义习惯、提醒时间与频率，提供连续打卡、完成率、最佳纪录三类统计，数据本地加密存储。',
+      '已有 1.2 万人在这里点亮了超过 300 万颗星。你的第一颗星，今晚就可以点亮。'
+    ],
+    p5: [
+      '收录 800+ 组经过实战检验的配色方案，覆盖品牌、UI、海报与数据可视化四大场景，每组都标注了 HEX / RGB / HSL 色值。',
+      '独家「照片取色」：上传一张照片，自动提取和谐色板，还能按情绪（清新 / 复古 / 高级感）二次调优。',
+      'Figma 插件版支持一键应用到画板；Web 版免费使用，专业版可导出 .ASE 色板文件。'
+    ],
+    p6: [
+      '「诗屿」是一套手写气质的开源中文字体，覆盖 GB2312 常用字与 Latin / 数字，笔画从容、留白宽松。',
+      '适合读书笔记、文创海报、品牌标语与长文排版；提供常规与细体两个字重，OTF / TTF 双格式下载。',
+      '基于 SIL OFL 协议开源，个人与商业使用完全免费，只需不要单独出售字体文件本身。'
+    ],
+    b1: [
+      '第一阶段：验证需求。我没有先写代码，而是先做了一页落地页和一个"假按钮"，两周里收到了 417 个"想用"的邮箱，这才敢动手。',
+      '第二阶段：砍功能。原计划 14 个功能，上线时只剩 5 个。事后证明，被砍掉的那 9 个里，后来只有一个人再提起过。',
+      '第三阶段：面对差评。第一个一星差评说"还不如系统备忘录"，我难受了一晚上，第二天把它贴在工位上——它后来成了 3.0 版本最大的动力。'
+    ],
+    b2: [
+      '前 100 个用户没有奇迹，只有笨办法。我把他们分成三类：内容带来的、社区里聊来的、老用户口碑带来的，比例大概是 5 : 3 : 2。',
+      '内容是最长情的渠道：一篇《我如何用六个周末做出第一款产品》在少数派带来 2000+ 访问，转化了 31 个下载。',
+      '别急着扩大声量。前 100 个用户最大的价值不是增长，而是陪你把产品磨到"值得被推荐"的那一天。'
+    ],
+    b3: [
+      '《禅与摩托车维修艺术》——"良质"这个词我还没完全读懂，但它让我开始留意那些"说不出好在哪、但就是好"的瞬间。',
+      '《大师与玛格丽特》——魔幻与现实交错，读完最大的感受是：人对自由的向往，比任何时代都顽固。',
+      '《打造顺畅工作流》——更像一本操作手册。我照着做了三件事：清空收件箱、两分钟法则、每周回顾，三周后效率肉眼可见地回来了。'
+    ],
+    b4: [
+      '在松山湖附近的山里租了一间小屋住了一周：没有通知、没有会议，手机每天只看两次。前两天焦虑，第三天开始，注意力像退潮后的沙滩一样干净。',
+      '我发现真正消耗我的不是工作，而是"切换"——每一次被打断，平均要 20 分钟才能回到原来的深度。',
+      '回来后我改了三个习惯：上午两小时免打扰、通知只留电话和日历、每天睡前写三行日志。效率没有变"高"，但变得可预期了。'
+    ]
+  };
+  const modal = document.getElementById('detailModal');
+  const dTitle = document.getElementById('dTitle');
+  const dMeta = document.getElementById('dMeta');
+  const dParas = document.getElementById('dParas');
+  const dImg = document.getElementById('dImg');
+  function openDetail(card){
+    dTitle.textContent = card.querySelector('.card-hd').textContent;
+    dMeta.innerHTML = card.querySelector('.meta').innerHTML;
+    const fig = card.querySelector('figure img');
+    dImg.src = fig.src; dImg.alt = fig.alt;
+    dParas.innerHTML = (detailParas[card.dataset.id] || []).map(t => '<p class="d-text">' + t + '</p>').join('');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDetail(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => openDetail(card));
+  });
+  document.getElementById('dClose').addEventListener('click', closeDetail);
+  modal.addEventListener('click', e => { if (e.target === modal) closeDetail(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeDetail(); });
+
+  // ===== 回到顶部 =====
+  const totop = document.querySelector('.totop');
+  addEventListener('scroll', () => totop.classList.toggle('show', scrollY > 420));
+  totop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
 </body>
 </html>
-
-
